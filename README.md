@@ -19,7 +19,19 @@ Spark-Lab/
 └── README.md                   # This file
 ```
 
-## 🐳 Docker Compose Services
+## 🐳 Docker Configuration
+
+**Updated to use Official Apache Spark Docker Image**
+
+This project now uses the official `apache/spark:3.5.0-scala2.12-java11-python3-ubuntu` base image instead of building Spark from scratch. This provides:
+
+- ✅ **Faster builds**: No need to download and install Spark manually
+- ✅ **Official support**: Uses Apache's maintained image
+- ✅ **Better stability**: Pre-tested and optimized configuration
+- ✅ **Security updates**: Regular updates from Apache team
+- ✅ **Smaller image size**: Optimized layers and dependencies
+
+### Docker Compose Services
 
 - **spark-master**: Spark Master node (port 8080)
 - **spark-worker-1**: Worker node 1 (port 8081)
@@ -73,12 +85,21 @@ docker exec -it spark-master python3 /opt/spark-apps/distributed_math.py
 docker exec -it spark-master bash /opt/spark-apps/run_all.sh
 ```
 
-#### Method 2: Use Jupyter Lab
+#### Method 2: Use Launcher Scripts (macOS/Linux)
+```bash
+# Quick start
+./start-spark.sh
+
+# Interactive menu
+./spark-launcher.sh
+```
+
+#### Method 3: Use Jupyter Lab
 1. Open http://localhost:8888
 2. Open file `notebooks/spark_mathematics_demo.ipynb`
 3. Run cells one by one to see results
 
-#### Method 3: Submit job via spark-submit
+#### Method 4: Submit job via spark-submit
 ```bash
 docker exec -it spark-master spark-submit \
     --master spark://spark-master:7077 \
@@ -86,6 +107,18 @@ docker exec -it spark-master spark-submit \
     --executor-memory 1g \
     /opt/spark-apps/math_computation.py
 ```
+
+### For macOS Users / สำหรับผู้ใช้ macOS
+
+We've created special launcher scripts for macOS:
+- `spark-launcher.sh` - Interactive menu launcher
+- `start-spark.sh` - Quick start script  
+- `MACOS_GUIDE.md` - Complete macOS setup guide
+
+เราได้สร้างสคริปต์พิเศษสำหรับ macOS:
+- `spark-launcher.sh` - เมนูโต้ตอบ
+- `start-spark.sh` - สคริปต์เริ่มใช้งานเร็ว
+- `MACOS_GUIDE.md` - คู่มือการติดตั้งแบบสมบูรณ์สำหรับ macOS
 
 ## 📈 Sample Results
 

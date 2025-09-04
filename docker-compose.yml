@@ -5,6 +5,7 @@ services:
     build: .
     container_name: spark-master
     hostname: spark-master
+    user: root
     ports:
       - "8080:8080"  # Spark Master Web UI
       - "7077:7077"  # Spark Master port
@@ -28,6 +29,7 @@ services:
     build: .
     container_name: spark-worker-1
     hostname: spark-worker-1
+    user: root
     ports:
       - "8081:8081"
     environment:
@@ -54,6 +56,7 @@ services:
     build: .
     container_name: spark-worker-2
     hostname: spark-worker-2
+    user: root
     ports:
       - "8082:8082"
     environment:
@@ -80,6 +83,7 @@ services:
     build: .
     container_name: spark-worker-3
     hostname: spark-worker-3
+    user: root
     ports:
       - "8083:8083"
     environment:
@@ -106,6 +110,7 @@ services:
     build: .
     container_name: spark-jupyter
     hostname: spark-jupyter
+    user: root
     ports:
       - "8888:8888"
     environment:
